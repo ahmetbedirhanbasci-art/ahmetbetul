@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmet 🤍 Betül</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8c8dc, #ffd9ec);
+    overflow-x: hidden;
+    color: #5a2a3a;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 40px;
+    background: white;
+    color: #d63384;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ffe6f0;
+}
+
+/* LOVE SECTION */
+.love-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.love-card {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.6);
+    padding: 20px;
+    margin: 15px;
+    border-radius: 20px;
+    max-width: 600px;
+    font-size: 18px;
+    transition: 0.4s;
+}
+
+.love-card:hover {
+    transform: scale(1.05);
+}
+
+/* SPECIAL MESSAGE */
+#specialMessage {
+    display: none;
+    margin-top: 30px;
+    font-size: 22px;
+    text-align: center;
+    max-width: 700px;
+}
+
+/* FLOATING EMOJIS */
+.floating {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>Ahmet 🤍 Betül</h1>
+    <p>Seni Her Şeyden Çok Seviyorum 🤍</p>
+    <button onclick="showMessage()">💌 Sana Özel Bir Mesajım Var</button>
+
+    <div id="specialMessage">
+        Betülüm 🤍<br><br>
+        Hayatıma girdiğin günden beri her şey daha anlamlı.<br>
+        Sen benim kalbimin en saf, en güzel yerisin.<br>
+        Seninle kurduğum gelecek, en güzel hayalim.<br><br>
+        İyi ki varsın. Seni sonsuza kadar seveceğim 🤍
+    </div>
+</section>
+
+<section class="love-section">
+
+<div class="love-card">Sen hayatımın en güzel mucizesisin 🤍</div>
+<div class="love-card">Gülüşün kalbimi ısıtıyor 💖</div>
+<div class="love-card">Sen benim en huzurlu limanımsın 🧸</div>
+<div class="love-card">Gözlerin içimde umut çiçekleri açtırıyor 🤍</div>
+<div class="love-card">Sen benim en değerli hazinemsin 💕</div>
+<div class="love-card">Kalbim her attığında seni hissediyor 🤍</div>
+<div class="love-card">Seninle her an masal gibi 💖</div>
+<div class="love-card">Sen benim en tatlı alışkanlığımsın 🧸</div>
+<div class="love-card">Sen benim sonsuzluğumsun 🤍</div>
+<div class="love-card">Seni her şeyden çok seviyorum Betül 🤍</div>
+
+</section>
+
+<script>
+function showMessage() {
+    document.getElementById("specialMessage").style.display = "block";
+}
+
+function createEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("floating");
+    const emojis = ["💖","🤍","🧸"];
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.fontSize = (Math.random() * 20 + 20) + "px";
+    emoji.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 10000);
+}
+
+setInterval(createEmoji, 400);
+</script>
+
+</body>
+</html>
